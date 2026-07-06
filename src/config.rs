@@ -29,6 +29,7 @@ pub struct Credentials {
     pub azure_client_id:     String,
     pub azure_tenant_id:     String,
     pub azure_client_secret: String,
+    pub refresh_token: Option<String>,
 }
 
 fn config_path() -> PathBuf {
@@ -77,6 +78,7 @@ pub fn load_credentials() -> Result<Credentials> {
         azure_client_id:     az_env.get("AZURE_CLIENT_ID").context("missing AZURE_CLIENT_ID")?.clone(),
         azure_tenant_id:     az_env.get("AZURE_TENANT_ID").context("missing AZURE_TENANT_ID")?.clone(),
         azure_client_secret: az_env.get("AZURE_CLIENT_SECRET").context("missing AZURE_CLIENT_SECRET")?.clone(),
+        refresh_token: az_env.get("PLANNER_REFRESH_TOKEN").cloned(),
     })
 }
 
